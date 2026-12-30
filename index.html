@@ -42,7 +42,9 @@
 html{scroll-behavior:smooth;overflow-x:clip}
 body{background:var(--preto);color:var(--marfim);font-family:var(--sans);overflow-x:clip;line-height:1.55;
   padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
-img{display:block;max-width:100%}
+/* height:auto é essencial: sem ele, o atributo height vira altura fixa em px
+   e anula o aspect-ratio (foto quadrada em caixa de 900px+, tudo esticado) */
+img{display:block;max-width:100%;height:auto}
 a{color:inherit}
 ::selection{background:var(--dourado);color:#171106}
 a:focus-visible,button:focus-visible{outline:2px solid var(--dourado);outline-offset:3px;border-radius:4px}
@@ -227,7 +229,7 @@ h2 em{font-style:italic;color:var(--dourado2)}
 .det-grid{margin-top:56px;display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
 .det-item:nth-child(even){transform:translateY(42px)}
 .det-item figure{border-radius:20px;overflow:hidden;box-shadow:0 28px 64px rgba(0,0,0,.55)}
-.det-item img{width:100%;aspect-ratio:3/4;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.det-item img{width:100%;height:auto;aspect-ratio:2/3;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
 .det-item:hover img{transform:scale(1.05)}
 .det-item figcaption{margin-top:16px;color:var(--suave);font-size:.95rem;max-width:260px}
 .det-item figcaption b{display:block;font-family:var(--serif);font-size:1.45rem;font-weight:600;
@@ -243,8 +245,8 @@ h2 em{font-style:italic;color:var(--dourado2)}
 .exp-foto{position:relative;perspective:1100px}
 .exp-foto .tilt{border-radius:22px;overflow:hidden;box-shadow:0 34px 80px rgba(0,0,0,.55);
   transform-style:preserve-3d;transition:transform .35s ease}
-.exp-foto img{width:100%;aspect-ratio:4/3;max-height:430px;object-fit:cover}
-.exp-item.wide .exp-foto img{aspect-ratio:3/2;max-height:400px}
+.exp-foto img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
+.exp-item.wide .exp-foto img{aspect-ratio:3/2}
 .exp-num{position:absolute;top:-.62em;left:-.08em;z-index:2;font-family:var(--serif);font-weight:700;
   font-size:clamp(3.8rem,6.5vw,5.6rem);line-height:1;color:transparent;
   -webkit-text-stroke:1.5px var(--dourado);pointer-events:none}
@@ -261,7 +263,7 @@ h2 em{font-style:italic;color:var(--dourado2)}
 @media(max-width:860px){
   .exp-item{grid-template-columns:1fr}
   .exp-item:nth-child(even) .exp-foto{order:0}
-  .exp-foto img{aspect-ratio:4/3;max-height:none}
+  .exp-foto img{aspect-ratio:4/3}
   .exp-item.wide .exp-foto img{aspect-ratio:16/10}
 }
 /* ---------- montador ---------- */
@@ -309,7 +311,7 @@ h2 em{font-style:italic;color:var(--dourado2)}
 .passo{flex:0 0 min(470px,42vw);scroll-snap-align:start;display:flex;flex-direction:column;
   border-radius:24px;overflow:hidden;background:var(--painel);border:1px solid var(--linha);
   box-shadow:0 30px 70px rgba(0,0,0,.5)}
-.passo img{width:100%;aspect-ratio:16/10;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.passo img{width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
 .passo:hover img{transform:scale(1.04)}
 .passo .p-txt{padding:22px 26px 26px}
 .passo .p-num{font-family:var(--serif);font-size:1.02rem;color:var(--dourado2);letter-spacing:.22em}
@@ -333,7 +335,7 @@ h2 em{font-style:italic;color:var(--dourado2)}
 .ev-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(34px,6vw,84px);align-items:center;margin-top:20px}
 .ev-foto{position:relative;perspective:1100px}
 .ev-foto .tilt{border-radius:26px;overflow:hidden;box-shadow:0 36px 84px rgba(0,0,0,.6);transition:transform .35s ease}
-.ev-foto img{width:100%;aspect-ratio:4/3.4;max-height:460px;object-fit:cover;object-position:center 22%}
+.ev-foto img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:center 16%}
 .ev-selo{position:absolute;right:-14px;bottom:34px;background:var(--dourado);color:#1d1405;font-weight:800;
   border-radius:16px;padding:14px 20px;transform:rotate(-3deg);box-shadow:0 18px 44px rgba(0,0,0,.45);
   font-family:var(--serif);font-size:1.25rem;line-height:1.15;max-width:230px}
@@ -346,7 +348,7 @@ h2 em{font-style:italic;color:var(--dourado2)}
 .ev-lista li small{margin-left:auto;font-family:var(--sans);font-size:.82rem;color:var(--suave);
   letter-spacing:.14em;text-transform:uppercase;font-weight:700;text-align:right}
 .ev-info .btn{margin-top:32px}
-@media(max-width:880px){.ev-grid{grid-template-columns:1fr}.ev-foto img{aspect-ratio:4/3;max-height:none}.ev-selo{right:12px}}
+@media(max-width:880px){.ev-grid{grid-template-columns:1fr}.ev-foto img{aspect-ratio:4/5}.ev-selo{right:12px}}
 .historia{background:var(--marrom)}
 .hist-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(34px,6vw,84px);align-items:start}
 .hist-txt p{color:#e6dcc4;margin-top:20px;font-size:1.08rem;max-width:600px}
@@ -697,21 +699,21 @@ footer{background:var(--preto);border-top:1px solid var(--linha);overflow:hidden
         <p>Pergolado florido, mesas de madeira e aquele cheiro de brasa no ar.</p></div>
     </article>
     <article class="passo">
-      <img src="assets/asset-29fffed7d2.jpg" width="1100" height="1100" loading="lazy"
+      <img src="assets/asset-29fffed7d2.jpg" width="1100" height="1100" loading="lazy" style="object-position:center 40%"
            alt="Bolinhos dourados e crocantes com molho verde da casa">
       <div class="p-txt"><span class="p-num">PASSO 02</span>
         <h3>Petisque sem pressa</h3>
         <p>Porções crocantes e bolinhos com molho verde, no meio da mesa.</p></div>
     </article>
     <article class="passo">
-      <img src="assets/asset-e4421d649d.jpg" width="900" height="753" loading="lazy"
+      <img src="assets/asset-e4421d649d.jpg" width="900" height="753" loading="lazy" style="object-position:center 58%"
            alt="Prato gratinado saindo da cozinha do Garden Mix">
       <div class="p-txt"><span class="p-num">PASSO 03</span>
         <h3>Peça o prato</h3>
         <p>Da brasa ao gratinado: comida de verdade, capricho em cada detalhe.</p></div>
     </article>
     <article class="passo">
-      <img src="assets/asset-4cbdf74786.jpg" width="900" height="917" loading="lazy"
+      <img src="assets/asset-de027d5f5e.jpg" width="868" height="917" loading="lazy" style="object-position:center 42%"
            alt="Mesa farta com carne fatiada, fritas e acompanhamentos">
       <div class="p-txt"><span class="p-num">PASSO 04</span>
         <h3>Compartilhe a mesa</h3>
@@ -726,7 +728,7 @@ footer{background:var(--preto);border-top:1px solid var(--linha);overflow:hidden
   <div class="wrap">
     <div class="ev-grid">
       <div class="ev-foto reveal">
-        <div class="tilt"><img src="assets/asset-533a35bc28.jpg" width="900" height="1022" loading="lazy"
+        <div class="tilt"><img src="assets/asset-f211a50376.jpg" width="739" height="1022" loading="lazy"
           alt="Noivos e família celebrando casamento no Garden Mix"></div>
         <div class="ev-selo">“O lugar perfeito para dizer sim.”</div>
       </div>
@@ -783,17 +785,17 @@ footer{background:var(--preto);border-top:1px solid var(--linha);overflow:hidden
         <figcaption><b>Orquídeas na luz roxa</b>A floricultura aparece em cada canto — inclusive sobre a sua mesa.</figcaption>
       </article>
       <article class="det-item reveal">
-        <figure><img src="assets/asset-1eda915fc6.webp" width="720" height="1280" loading="lazy" decoding="async"
+        <figure><img src="assets/asset-1eda915fc6.webp" width="720" height="1280" loading="lazy" decoding="async" style="object-position:center 36%"
           alt="Quadro de coração dourado e placa sobre família na parede de madeira"></figure>
         <figcaption><b>Coração na parede</b>Família no centro, como manda o recado pendurado na madeira.</figcaption>
       </article>
       <article class="det-item reveal">
-        <figure><img src="assets/asset-2a27492379.webp" width="720" height="1280" loading="lazy" decoding="async"
+        <figure><img src="assets/asset-2a27492379.webp" width="720" height="1280" loading="lazy" decoding="async" style="object-position:center 42%"
           alt="Mesa de madeira posta com flores, cadeiras de ferro e TV ao fundo"></figure>
         <figcaption><b>Mesa posta, flor no centro</b>Madeira, ferro e um arranjo esperando a conversa começar.</figcaption>
       </article>
       <article class="det-item reveal">
-        <figure><img src="assets/asset-fe97801a7f.webp" width="720" height="1280" loading="lazy" decoding="async"
+        <figure><img src="assets/asset-fe97801a7f.webp" width="720" height="1280" loading="lazy" decoding="async" style="object-position:center 26%"
           alt="Letreiro Garden Mix — Restaurante e Floricultura sobre o corredor florido"></figure>
         <figcaption><b>O letreiro que recebe</b>Restaurante &amp; floricultura: dois ofícios, uma só noite.</figcaption>
       </article>
